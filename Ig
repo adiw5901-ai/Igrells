@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Mandarin Template Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --red: #c0392b;
+  --red-dark: #a93226;
+  --bg: #f0ebe0;
+  --card: #fff;
+  --text: #2c1810;
+  --muted: #a08070;
+  --border: #e0d8cc;
+  --field-bg: #faf7f2;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  overscroll-behavior: none;
+}
+
+/* HEADER */
+.hdr {
+  background: #faf7f2;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.hdr-logo {
+  width: 40px; height: 40px;
+  background: var(--red);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px; color: #fff; line-height: 1;
+  flex-shrink: 0;
+}
+.hdr-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.hdr-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+
+.container { max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+/* SECTION CARD */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+}
+
+.sec-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* SLIDE TYPE PICKER */
+.type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.type-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--field-bg);
+  cursor: pointer;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s ease;
+  width: 100%;
+  touch-action: manipulation;
+}
+.type-btn:active { transform: scale(0.97); }
+.type-btn.active {
+  background: #fff0ee;
+  border-color: #e07b6a;
+  box-shadow: 0 0 0 3px rgba(192,57,43,0.08);
+}
+.type-btn-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: #f0ebe0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  transition: background 0.15s;
+}
+.type-btn.active .type-btn-icon { background: var(--red); }
+.type-btn-label { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+/* FORM FIELDS */
+.fields { display: flex; flex-direction: column; gap: 10px; }
+.flabel { font-size: 11px; font-weight: 600; color: #6b4f45; margin-bottom: 4px; }
+input[type=text], textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--field-bg);
+  transition: border-color 0.15s, background 0.15s;
+  resize: vertical;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--red); background: #fff; }
+
+.infobox {
+  background: #fff8f5;
+  border: 1px solid #f0ddd8;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 11px;
+  color: #6b4f45;
+  line-height: 1.5;
+}
+
+/* COLORS */
+.color-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+.chip:active { transform: scale(0.92); }
+.chip.sel {
+  border-color: var(--text);
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* PREVIEW */
+#preview-wrap {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  position: relative;
+  cursor: pointer;
+}
+#preview-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.preview-tap-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* FULLSCREEN MODAL */
+#fs-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  touch-action: none;
+}
+#fs-modal.open { display: flex; }
+#fs-canvas-wrap {
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  position: relative;
+}
+#fs-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border-radius: 0;
+}
+.fs-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.fs-close {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #fff;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.fs-close:active { background: rgba(255,255,255,0.25); }
+.fs-save-btn {
+  flex: 1;
+  padding: 14px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+.fs-save-btn:active { background: var(--red-dark); }
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+.btn-primary:active { background: var(--red-dark); transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.6; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background: var(--field-bg);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+.btn-secondary:active { background: #fff0ee; transform: scale(0.98); }
+
+.btn-row { display: flex; flex-direction: column; gap: 10px; }
+
+/* TOAST */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #2c1810;
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* SAVE OPTIONS SHEET */
+#save-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(0,0,0,0.5);
+  align-items: flex-end;
+}
+#save-sheet.open { display: flex; }
+.sheet-inner {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px 40px;
+}
+.sheet-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.sheet-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 10px;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+.sheet-btn-icon { font-size: 22px; width: 40px; text-align: center; }
+.sheet-btn.primary { background: var(--red); color: #fff; }
+.sheet-btn.primary:active { background: var(--red-dark); }
+.sheet-btn.secondary { background: var(--field-bg); color: var(--text); border: 1.5px solid var(--border); }
+.sheet-btn.secondary:active { background: #ede8e0; }
+.sheet-cancel {
+  width: 100%;
+  padding: 14px;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  margin-top: 4px;
+  touch-action: manipulation;
+}
+</style>
+</head>
+<body>
+
+<!-- FULLSCREEN MODAL -->
+<div id="fs-modal">
+  <div class="fs-bar">
+    <button class="fs-close" onclick="closeFullscreen()">✕</button>
+    <button class="fs-save-btn" onclick="openSaveSheet()">⬇ Simpan Gambar</button>
+  </div>
+  <div id="fs-canvas-wrap">
+    <canvas id="cv-fs"></canvas>
+  </div>
+  <div style="height:20px;flex-shrink:0"></div>
+</div>
+
+<!-- SAVE SHEET -->
+<div id="save-sheet" onclick="closeSaveSheet(event)">
+  <div class="sheet-inner">
+    <div class="sheet-title">Simpan Gambar</div>
+    <button class="sheet-btn primary" onclick="doSaveDirect()">
+      <span class="sheet-btn-icon">⬇</span>
+      <div>
+        <div>Download PNG</div>
+        <div style="font-size:11px;font-weight:400;opacity:0.8">Coba download langsung</div>
+      </div>
+    </button>
+    <button class="sheet-btn secondary" onclick="doSaveNewTab()">
+      <span class="sheet-btn-icon">🖼</span>
+      <div>
+        <div>Buka di Tab Baru</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:400">Tekan lama → Simpan Gambar</div>
+      </div>
+    </button>
+    <button class="sheet-btn secondary" onclick="doShare()">
+      <span class="sheet-btn-icon">↗</span>
+      <div>
+        <div>Share / Bagikan</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:400">Via WhatsApp, IG, dll</div>
+      </div>
+    </button>
+    <button class="sheet-cancel" onclick="closeSaveSheet()">Batal</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<div class="hdr">
+  <div class="hdr-logo">学</div>
+  <div>
+    <div class="hdr-title">Mandarin Template Maker</div>
+    <div class="hdr-sub">Pembuat Template Instagram</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="sec-title">1 · Pilih Jenis Slide</div>
+    <div class="type-grid">
+      <button class="type-btn active" id="tb-hanzi" onclick="setType('hanzi')">
+        <div class="type-btn-icon">学</div>
+        <div class="type-btn-label">Karakter Tunggal</div>
+      </button>
+      <button class="type-btn" id="tb-quote" onclick="setType('quote')">
+        <div class="type-btn-icon">📖</div>
+        <div class="type-btn-label">Kutipan / Idiom</div>
+      </button>
+      <button class="type-btn" id="tb-vocab" onclick="setType('vocab')">
+        <div class="type-btn-icon">📝</div>
+        <div class="type-btn-label">Kosakata Hari Ini</div>
+      </button>
+      <button class="type-btn" id="tb-pola" onclick="setType('pola')">
+        <div class="type-btn-icon">✏️</div>
+        <div class="type-btn-label">Pola Kalimat</div>
+      </button>
+      <button class="type-btn" id="tb-tone" onclick="setType('tone')">
+        <div class="type-btn-icon">🎵</div>
+        <div class="type-btn-label">Belajar Tone</div>
+      </button>
+      <button class="type-btn" id="tb-latihan" onclick="setType('latihan')">
+        <div class="type-btn-icon">❓</div>
+        <div class="type-btn-label">Latihan / Soal</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="sec-title">2 · Isi Konten</div>
+    <div id="form-area" class="fields"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <div class="sec-title">3 · Warna Tema</div>
+    <div class="color-grid">
+      <div class="chip sel" style="background:#faf7f2;box-shadow:inset 0 0 0 1px #bbb" data-bg="#faf7f2" data-acc="#c0392b" onclick="pickColor(this)" title="Krem Merah"></div>
+      <div class="chip" style="background:#fef9f0" data-bg="#fef9f0" data-acc="#d97706" onclick="pickColor(this)" title="Kuning Hangat"></div>
+      <div class="chip" style="background:#f0f9f4" data-bg="#f0f9f4" data-acc="#16a34a" onclick="pickColor(this)" title="Hijau Segar"></div>
+      <div class="chip" style="background:#f0f4fb" data-bg="#f0f4fb" data-acc="#2563eb" onclick="pickColor(this)" title="Biru Tenang"></div>
+      <div class="chip" style="background:#fdf4ff" data-bg="#fdf4ff" data-acc="#9333ea" onclick="pickColor(this)" title="Ungu Elegan"></div>
+      <div class="chip" style="background:#fff0f6" data-bg="#fff0f6" data-acc="#db2777" onclick="pickColor(this)" title="Pink Manis"></div>
+      <div class="chip" style="background:#f0fbfe" data-bg="#f0fbfe" data-acc="#0891b2" onclick="pickColor(this)" title="Cyan Modern"></div>
+      <div class="chip" style="background:#1a1a2e" data-bg="#1a1a2e" data-acc="#e0b04e" onclick="pickColor(this)" title="Gelap Mewah"></div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="flabel">Username Instagram</div>
+      <input type="text" id="inp-user" value="@belajarmandarin" maxlength="30" oninput="drawCanvas()">
+    </div>
+  </div>
+
+  <!-- STEP 4: PREVIEW -->
+  <div class="card">
+    <div class="sec-title">4 · Preview</div>
+    <div id="preview-wrap" onclick="openFullscreen()">
+      <canvas id="cv"></canvas>
+      <div class="preview-tap-hint">⛶ Tap untuk fullscreen</div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-row">
+    <button class="btn-primary" onclick="drawCanvas(); showToast('Preview diperbarui! ✓')">↻ Generate Preview</button>
+    <button class="btn-secondary" onclick="openSaveSheet()">⬇ Simpan Gambar</button>
+  </div>
+
+</div>
+
+<script>
+var TYPE = 'hanzi';
+var BG   = '#faf7f2';
+var ACC  = '#c0392b';
+
+/* ── FORMS ─────────────────────────── */
+function renderForm() {
+  var fa = document.getElementById('form-area');
+  if (TYPE === 'hanzi') {
+    fa.innerHTML =
+      fld('f-header','Label Header','BELAJAR MANDARIN') +
+      fld('f-hanzi', 'Karakter Hanzi (mis: 学)','学') +
+      fld('f-pinyin','Pinyin','xué') +
+      fld('f-arti',  'Arti Bahasa Indonesia','Belajar');
+  } else if (TYPE === 'quote') {
+    fa.innerHTML =
+      fld('f-header','Label Header','BELAJAR MANDARIN') +
+      tar('f-zh',  'Kalimat Mandarin','学无止境。') +
+      tar('f-py',  'Pinyin','Xué wú zhǐjìng.') +
+      tar('f-id',  'Terjemahan Indonesia','Belajar itu tidak ada habisnya.');
+  } else if (TYPE === 'vocab') {
+    fa.innerHTML =
+      fld('f-header','Label Header','KOSAKATA HARI INI') +
+      '<div class="infobox">Format: <b>Hanzi|Pinyin|Arti</b> (pisah dengan tanda |)</div>' +
+      fld('v0','Kata 1','学习|xuéxí|belajar') +
+      fld('v1','Kata 2','努力|nǔlì|berusaha') +
+      fld('v2','Kata 3','认真|rènzhēn|serius') +
+      fld('v3','Kata 4','进步|jìnbù|berkembang') +
+      fld('v4','Kata 5 (opsional)','目标|mùbiāo|tujuan');
+  } else if (TYPE === 'pola') {
+    fa.innerHTML =
+      fld('f-header',  'Label Header','POLA KALIMAT') +
+      fld('f-formula', 'Rumus','S + 会 + V') +
+      fld('f-sub',     'Keterangan Rumus','(Subjek) + (akan) + (kata kerja)') +
+      fld('f-zh',      'Contoh Kalimat (Hanzi)','我会说中文。') +
+      fld('f-py',      'Pinyin Contoh','Wǒ huì shuō zhōngwén.') +
+      fld('f-id',      'Terjemahan Contoh','Saya akan berbicara bahasa Mandarin.');
+  } else if (TYPE === 'tone') {
+    fa.innerHTML =
+      fld('f-header','Label Header','BELAJAR TONE') +
+      fld('f-base',  'Karakter Dasar (tanpa nada)','ni') +
+      '<div class="infobox">Format nada: <b>Pinyin|Arti</b></div>' +
+      fld('t0','Nada 1 (─)','nī|ibu') +
+      fld('t1','Nada 2 (╱)','ní|kamu') +
+      fld('t2','Nada 3 (∨)','nǐ|kamu (penekanan)') +
+      fld('t3','Nada 4 (╲)','nì|kamu (arah)');
+  } else if (TYPE === 'latihan') {
+    fa.innerHTML =
+      fld('f-header','Label Header','LATIHAN') +
+      fld('f-instr', 'Instruksi Soal','Terjemahkan ke Bahasa Mandarin:') +
+      tar('f-soal',  'Kalimat Soal','Saya ingin minum air.') +
+      fld('f-hint',  'Keterangan Bawah','Jawaban besok! ☺');
+  }
+  document.querySelectorAll('#form-area input, #form-area textarea').forEach(function(el) {
+    el.addEventListener('input', drawCanvas);
+  });
+}
+
+function fld(id, label, val) {
+  return '<div><div class="flabel">'+label+'</div><input type="text" id="'+id+'" value="'+escAttr(val)+'"></div>';
+}
+function tar(id, label, val) {
+  return '<div><div class="flabel">'+label+'</div><textarea id="'+id+'" rows="2">'+escHtml(val)+'</textarea></div>';
+}
+function escAttr(s) { return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+function escHtml(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function gv(id, def) {
+  var el = document.getElementById(id);
+  return (el && el.value) ? el.value : (def || '');
+}
+
+/* ── STATE SETTERS ─────────────────── */
+function setType(t) {
+  TYPE = t;
+  document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tb-'+t).classList.add('active');
+  renderForm();
+  drawCanvas();
+}
+
+function pickColor(el) {
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('sel'); });
+  el.classList.add('sel');
+  BG  = el.getAttribute('data-bg');
+  ACC = el.getAttribute('data-acc');
+  drawCanvas();
+}
+
+/* ── CANVAS DRAWING ────────────────── */
+function drawToCanvas(cv) {
+  var SIZE = 1080;
+  cv.width  = SIZE;
+  cv.height = SIZE;
+
+  var ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, SIZE, SIZE);
+
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, SIZE, SIZE);
+
+  // Paper texture
+  ctx.save();
+  ctx.globalAlpha = 0.025;
+  for (var y = 0; y < SIZE; y += 3) {
+    ctx.fillStyle = (y % 6 === 0) ? '#8B7355' : '#A09070';
+    ctx.fillRect(0, y, SIZE, 1);
+  }
+  ctx.restore();
+
+  var user   = gv('inp-user','@belajarmandarin');
+  var header = gv('f-header','BELAJAR MANDARIN');
+
+  drawHeader(ctx, SIZE, header);
+  drawContent(ctx, SIZE);
+  drawFooter(ctx, SIZE, user);
+}
+
+function drawCanvas() {
+  var cv = document.getElementById('cv');
+  drawToCanvas(cv);
+  // Sync to fullscreen canvas if open
+  var fsModal = document.getElementById('fs-modal');
+  if (fsModal.classList.contains('open')) {
+    var cvFs = document.getElementById('cv-fs');
+    drawToCanvas(cvFs);
+  }
+}
+
+function drawHeader(ctx, S, text) {
+  var y = 68;
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = ACC;
+  ctx.font = '500 22px "DM Sans", sans-serif';
+  ctx.textAlign = 'center';
+  var tw = ctx.measureText(text).width + 40;
+  ctx.fillRect(S/2 - tw/2 - 60, y, 50, 1.5);
+  ctx.fillRect(S/2 + tw/2 + 10, y, 50, 1.5);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  ctx.fillStyle = ACC;
+  ctx.font = '700 20px "DM Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(text.toUpperCase(), S/2, y + 7);
+  ctx.restore();
+}
+
+function drawFooter(ctx, S, user) {
+  ctx.save();
+  ctx.fillStyle = ACC;
+  ctx.globalAlpha = 0.65;
+  ctx.beginPath();
+  ctx.arc(S - 44, S - 44, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.font = '26px sans-serif';
